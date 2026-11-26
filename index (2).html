@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beach Store | Artículos de Natación y Trajes de Baño en Guadalajara</title>
+    <meta name="description" content="Tienda de artículos de natación, bikinis, trajes de baño y accesorios de playa en C. Federico Medrano 1468, Guadalajara, Jal. Gran variedad de modelos, tallas y excelentes precios.">
+
+    <!-- Metadatos Open Graph para compartir el enlace con vista previa en WhatsApp y redes -->
+    <meta property="og:title" content="Beach Store | Natación y Moda de Playa en Guadalajara">
+    <meta property="og:description" content="Amplio surtido de trajes de baño, bikinis, equipo de natación y accesorios para playa en C. Federico Medrano 1468, Guadalajara. ¡Consulta tallas por WhatsApp!">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Outfit (Títulos modernos y frescos) + Plus Jakarta Sans (Lectura limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Outfit"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#F0FDFA',
+                            100: '#CCFBF1',
+                            400: '#2DD4BF',
+                            500: '#14B8A6',
+                            600: '#0D9488',
+                            800: '#115E59',
+                            900: '#0F2942',
+                            950: '#081828',
+                        },
+                        sand: {
+                            50: '#FDFBF7',
+                            100: '#F7F2E8',
+                            200: '#EDE3D2',
+                        },
+                        coral: {
+                            400: '#FB7185',
+                            500: '#F43F5E',
+                            600: '#E11D48',
+                        },
+                        sun: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-sand-50 text-ocean-950 font-sans antialiased selection:bg-ocean-500 selection:text-white overflow-x-hidden">
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-ocean-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-ocean-400/30 flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-ocean-400 text-lg"></i>
+            <span id="toast-message" class="text-sm font-medium">Mensaje confirmado</span>
+        </div>
+    </div>
+
+    <!-- Navegación Principal -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-ocean-950/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-ocean-400 to-ocean-600 flex items-center justify-center text-ocean-950 shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-water text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-xl sm:text-2xl font-extrabold text-white tracking-tight block leading-none">
+                            Beach <span class="text-ocean-400">Store</span>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-widest text-ocean-100/75 block mt-0.5">Natación & Playa · Guadalajara</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ocean-100">
+                    <a href="#catalogo" class="hover:text-ocean-400 transition-colors">Catálogo</a>
+                    <a href="#servicios" class="hover:text-ocean-400 transition-colors">Servicios e Inclusión</a>
+                    <a href="#guia-tallas" class="hover:text-ocean-400 transition-colors">Guía de Compra</a>
+                    <a href="#resenas" class="hover:text-ocean-400 transition-colors">Reseñas</a>
+                    <a href="#ubicacion" class="hover:text-ocean-400 transition-colors">Ubicación</a>
+                </nav>
+
+                <!-- Botones CTA Desktop -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="https://beachstore.mx" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition-all">
+                        beachstore.mx
+                    </a>
+                    <button onclick="openModal('consulta')" class="px-4 py-2.5 rounded-xl bg-ocean-500 hover:bg-ocean-400 text-ocean-950 text-sm font-bold shadow-md transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Consultar Talla</span>
+                    </button>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ocean-900 border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#catalogo" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/5 font-medium">Catálogo de Productos</a>
+            <a href="#servicios" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/5 font-medium">Servicios y Accesibilidad</a>
+            <a href="#guia-tallas" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/5 font-medium">Guía de Compra y Tallas</a>
+            <a href="#resenas" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/5 font-medium">Reseñas (4.1 ★)</a>
+            <a href="#ubicacion" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/5 font-medium">Ubicación en Guadalajara</a>
+            <div class="pt-3 grid grid-cols-2 gap-3 px-2">
+                <button onclick="openModal('consulta')" class="w-full py-3 rounded-xl bg-ocean-400 text-ocean-950 text-sm font-bold text-center">
+                    WhatsApp
+                </button>
+                <a href="https://beachstore.mx" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-white/15 text-white text-sm font-semibold text-center">
+                    Tienda Online
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-ocean-950">
+        <!-- Fondo Costero Luminoso -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/081828/2DD4BF?text=Beach+Store+Guadalajara'"
+                 alt="Playa luminosa y artículos de natación Beach Store" 
+                 class="w-full h-full object-cover object-center opacity-45">
+            <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/75 to-ocean-950/50"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-ocean-950/90 via-ocean-950/60 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <!-- Badges de Calificación, Inclusión y Horario -->
+                <div class="flex flex-wrap items-center gap-3 mb-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ocean-900/90 border border-sun-400/40 backdrop-blur-md shadow-lg">
+                        <div class="flex text-sun-400 text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span class="text-white font-bold text-sm">4,1</span>
+                        <span class="text-ocean-100/80 text-xs">(142 reseñas en Google)</span>
+                    </div>
+
+                    <div id="hero-status-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 backdrop-blur-md text-emerald-200 text-xs font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span id="hero-status-text">Verificando horario en Guadalajara...</span>
+                    </div>
+
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-coral-500/20 border border-coral-400/40 backdrop-blur-md text-white text-xs font-medium">
+                        <i class="fa-solid fa-heart text-coral-400"></i>
+                        <span>Amigable con LGBTQ+</span>
+                    </div>
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.08] tracking-tight mb-6">
+                    Todo para el agua y <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-ocean-400 via-teal-200 to-sun-400">
+                        tus días de playa
+                    </span>
+                </h1>
+
+                <!-- Subtítulo -->
+                <p class="text-lg sm:text-xl text-ocean-100/90 font-normal leading-relaxed mb-8 max-w-2xl">
+                    En <strong>Beach Store</strong> encontrarás el mayor surtido de trajes de baño, bikinis, equipo profesional de natación y accesorios en Guadalajara, con diseños modernos, variedad de tallas y precios accesibles.
+                </p>
+
+                <!-- Botones de Acción Rápida -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-10">
+                    <a href="#catalogo" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-ocean-400 to-ocean-500 hover:from-ocean-300 hover:to-ocean-400 text-ocean-950 font-bold text-base shadow-xl shadow-ocean-500/25 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Ver Catálogo</span>
+                    </a>
+
+                    <button onclick="openModal('consulta')" class="px-7 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-ocean-950 font-bold text-base shadow-xl shadow-emerald-500/20 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Consultar por WhatsApp</span>
+                    </button>
+
+                    <a href="https://beachstore.mx" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white font-semibold text-base transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-globe text-ocean-400"></i>
+                        <span>Visitar Tienda Online</span>
+                    </a>
+                </div>
+
+                <!-- Micro-info dirección -->
+                <div class="flex items-center gap-2.5 text-sm text-ocean-100/80">
+                    <i class="fa-solid fa-location-dot text-coral-400"></i>
+                    <span>C. Federico Medrano 1468, Hernández Romo, 44800 Guadalajara, Jal., México</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. BARRA DE SERVICIOS DESTACADOS (Compras en tienda, Retiro, Delivery) -->
+    <section class="py-12 bg-sand-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 -mt-20 relative z-20">
+                <!-- Compras en tienda -->
+                <div class="bg-white rounded-3xl p-7 shadow-xl shadow-ocean-950/5 border border-sand-200 hover:border-ocean-400 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-ocean-500/15 text-ocean-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-display text-xl font-bold text-ocean-950">Compras en tienda</h3>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-ocean-100 text-ocean-800">Visita rápida</span>
+                    </div>
+                    <p class="text-sm text-ocean-900/75 leading-relaxed">
+                        Visítanos en Zona Medrano, Guadalajara. Atención personalizada para ayudarte a elegir modelos, tallas y accesorios al instante.
+                    </p>
+                </div>
+
+                <!-- Retiro en tienda -->
+                <div class="bg-white rounded-3xl p-7 shadow-xl shadow-ocean-950/5 border border-sand-200 hover:border-ocean-400 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-sun-500/15 text-sun-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-person-walking-luggage"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-display text-xl font-bold text-ocean-950">Retiro en tienda</h3>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Disponible</span>
+                    </div>
+                    <p class="text-sm text-ocean-900/75 leading-relaxed">
+                        Aparta tus artículos favoritos por WhatsApp o en beachstore.mx y pasa a recogerlos sin filas en C. Federico Medrano 1468.
+                    </p>
+                </div>
+
+                <!-- Entrega a domicilio -->
+                <div class="bg-white rounded-3xl p-7 shadow-xl shadow-ocean-950/5 border border-sand-200 hover:border-ocean-400 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-coral-500/15 text-coral-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-display text-xl font-bold text-ocean-950">Entrega a domicilio</h3>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Envíos</span>
+                    </div>
+                    <p class="text-sm text-ocean-900/75 leading-relaxed">
+                        ¿Preparando tus vacaciones? Recibe tus trajes de baño y equipo de natación directamente en la puerta de tu hogar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CATÁLOGO INTERACTIVO DE PRODUCTOS -->
+    <section id="catalogo" class="py-16 sm:py-24 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-ocean-600 bg-ocean-100 px-3.5 py-1.5 rounded-full mb-3">
+                    Surtido de Temporada
+                </span>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-ocean-950 mb-4">
+                    Explora Nuestro Catálogo
+                </h2>
+                <p class="text-ocean-900/75 text-base">
+                    Gran variedad de estilos, diseños y tallas para toda la familia. Selecciona una categoría o consulta disponibilidad directa.
+                </p>
+            </div>
+
+            <!-- Filtros por Categoría -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+                <button onclick="filterCatalog('todos')" data-filter="todos" class="cat-filter-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-ocean-950 text-white shadow-md">
+                    Todos
+                </button>
+                <button onclick="filterCatalog('bikinis')" data-filter="bikinis" class="cat-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-ocean-900 hover:bg-ocean-50 border border-sand-200">
+                    Bikinis y Enterizos
+                </button>
+                <button onclick="filterCatalog('natacion')" data-filter="natacion" class="cat-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-ocean-900 hover:bg-ocean-50 border border-sand-200">
+                    Natación Deportiva
+                </button>
+                <button onclick="filterCatalog('ninos')" data-filter="ninos" class="cat-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-ocean-900 hover:bg-ocean-50 border border-sand-200">
+                    Niños y Juvenil
+                </button>
+                <button onclick="filterCatalog('accesorios')" data-filter="accesorios" class="cat-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-ocean-900 hover:bg-ocean-50 border border-sand-200">
+                    Accesorios de Playa
+                </button>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Producto 1: Bikinis en Tendencia -->
+                <article data-category="bikinis" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg shadow-ocean-950/5 border border-sand-200 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <div class="relative h-60 overflow-hidden bg-sand-100">
+                            <img src="https://images.unsplash.com/photo-1570976447640-ac859083963f?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/0D9488/FFFFFF?text=Bikinis+en+Tendencia'"
+                                 alt="Bikinis en tendencia de dos piezas" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 bg-coral-500 text-white text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md">
+                                Top Ventas
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Bikinis y Enterizos</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sand-100 text-ocean-900">Tallas: CH, M, G, XG</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-ocean-950 mb-2">Bikinis en Tendencia</h3>
+                            <p class="text-sm text-ocean-900/75 leading-relaxed">
+                                Conjuntos de dos piezas con cortes modernos, tiro alto, estampados tropicales y colores vibrantes con telas de secado rápido y excelente soporte.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-sand-100">
+                        <button onclick="consultProduct('Bikinis en Tendencia')" class="w-full py-3 px-4 rounded-xl bg-ocean-50 hover:bg-ocean-500 text-ocean-800 hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Consultar talla / disponibilidad</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Producto 2: Trajes de Baño de Una Pieza -->
+                <article data-category="bikinis" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg shadow-ocean-950/5 border border-sand-200 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <div class="relative h-60 overflow-hidden bg-sand-100">
+                            <img src="https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/0F2942/2DD4BF?text=Trajes+de+Una+Pieza'"
+                                 alt="Trajes de baño completos enterizos" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 bg-ocean-950/90 text-ocean-400 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md">
+                                Amplio Surtido
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Bikinis y Enterizos</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sand-100 text-ocean-900">Tallas: CH a Plus</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-ocean-950 mb-2">Trajes de Baño Enterizos</h3>
+                            <p class="text-sm text-ocean-900/75 leading-relaxed">
+                                Diseños completos que estilizan la figura, con control de abdomen, escotes elegantes y opciones tanto para alberca como para resort y playa.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-sand-100">
+                        <button onclick="consultProduct('Trajes de Baño Enterizos')" class="w-full py-3 px-4 rounded-xl bg-ocean-50 hover:bg-ocean-500 text-ocean-800 hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Consultar talla / disponibilidad</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Producto 3: Trajes de Natación Deportiva -->
+                <article data-category="natacion" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg shadow-ocean-950/5 border border-sand-200 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <div class="relative h-60 overflow-hidden bg-sand-100">
+                            <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/115E59/FFFFFF?text=Nataci%C3%B3n+Deportiva'"
+                                 alt="Trajes de natación deportiva resistente al cloro" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 bg-ocean-600 text-white text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md">
+                                Alta Resistencia
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Natación Deportiva</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sand-100 text-ocean-900">Dama y Caballero</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-ocean-950 mb-2">Trajes de Natación Deportiva</h3>
+                            <p class="text-sm text-ocean-900/75 leading-relaxed">
+                                Trajes olímpicos de espalda deportiva, jammers y briefs fabricados con tejido resistente al cloro para entrenamiento diario y competencia.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-sand-100">
+                        <button onclick="consultProduct('Trajes de Natación Deportiva')" class="w-full py-3 px-4 rounded-xl bg-ocean-50 hover:bg-ocean-500 text-ocean-800 hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Consultar talla / disponibilidad</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Producto 4: Trajes Infantiles y Juveniles -->
+                <article data-category="ninos" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg shadow-ocean-950/5 border border-sand-200 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <div class="relative h-60 overflow-hidden bg-sand-100">
+                            <img src="https://images.unsplash.com/photo-1519315901367-f34ff9154487?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/F59E0B/081828?text=Ni%C3%B1os+y+Juvenil'"
+                                 alt="Trajes de baño infantiles y juveniles con protección UV" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 bg-sun-500 text-ocean-950 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md">
+                                Protección Solar
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Niños y Juvenil</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sand-100 text-ocean-900">Tallas: 2 a 16 años</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-ocean-950 mb-2">Trajes Infantiles y Juveniles</h3>
+                            <p class="text-sm text-ocean-900/75 leading-relaxed">
+                                Conjuntos con manga larga y filtro UV, bañadores estampados para niña y shorts de natación cómodos para clases de alberca y vacaciones.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-sand-100">
+                        <button onclick="consultProduct('Trajes Infantiles y Juveniles')" class="w-full py-3 px-4 rounded-xl bg-ocean-50 hover:bg-ocean-500 text-ocean-800 hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Consultar talla / disponibilidad</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Producto 5: Lentes y Gorras de Natación -->
+                <article data-category="natacion" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg shadow-ocean-950/5 border border-sand-200 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <div class="relative h-60 overflow-hidden bg-sand-100">
+                            <img src="https://images.unsplash.com/photo-1519315901367-f34ff9154487?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/0D9488/FFFFFF?text=Lentes+y+Gorras'"
+                                 alt="Lentes goggles y gorras de natación de silicón" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                 style="object-position: center 20%;">
+                            <span class="absolute top-4 left-4 bg-ocean-950/90 text-white text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md">
+                                Equipo Esencial
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Natación Deportiva</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sand-100 text-ocean-900">Infantil y Adulto</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-ocean-950 mb-2">Lentes, Gorras y Accesorios</h3>
+                            <p class="text-sm text-ocean-900/75 leading-relaxed">
+                                Goggles antiempañantes con sellado cómodo, gorras de silicón y licra, tapones para oídos, pinzas nasales y tablas de entrenamiento.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-sand-100">
+                        <button onclick="consultProduct('Lentes y Gorras de Natación')" class="w-full py-3 px-4 rounded-xl bg-ocean-50 hover:bg-ocean-500 text-ocean-800 hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Consultar talla / disponibilidad</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Producto 6: Salidas de Baño y Complementos -->
+                <article data-category="accesorios" class="product-card bg-white rounded-3xl overflow-hidden shadow-lg shadow-ocean-950/5 border border-sand-200 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <div class="relative h-60 overflow-hidden bg-sand-100">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/FB7185/FFFFFF?text=Salidas+de+Ba%C3%B1o+y+Playa'"
+                                 alt="Salidas de baño pareos y complementos de playa" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 bg-coral-500 text-white text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md">
+                                Look Completo
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">Accesorios de Playa</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sand-100 text-ocean-900">Unitalla y Tallas</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-ocean-950 mb-2">Salidas de Baño y Playa</h3>
+                            <p class="text-sm text-ocean-900/75 leading-relaxed">
+                                Pareos ligeros, kimonos playeros, sandalias, bolsos impermeables y toallas de microfibra para completar tu equipaje de vacaciones.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-sand-100">
+                        <button onclick="consultProduct('Salidas de Baño y Accesorios de Playa')" class="w-full py-3 px-4 rounded-xl bg-ocean-50 hover:bg-ocean-500 text-ocean-800 hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Consultar talla / disponibilidad</span>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SERVICIOS, INCLUSIÓN, PAGOS Y GUÍA ÚTIL DE COMPRA -->
+    <section id="servicios" class="py-20 bg-white border-y border-sand-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Columna Izquierda: Accesibilidad, Inclusión y Pagos -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-ocean-600 bg-ocean-100 px-3.5 py-1.5 rounded-full mb-3">
+                            Experiencia en Tienda
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ocean-950 mb-4">
+                            Un espacio cómodo, accesible e inclusivo para todos
+                        </h2>
+                        <p class="text-ocean-900/75 text-base leading-relaxed">
+                            Nos esforzamos por brindarte una visita rápida, segura y con múltiples facilidades de pago en el corazón comercial de Guadalajara.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Accesibilidad -->
+                        <div class="p-5 rounded-2xl bg-sand-50 border border-sand-200">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-9 h-9 rounded-xl bg-ocean-500/15 text-ocean-600 flex items-center justify-center">
+                                    <i class="fa-solid fa-wheelchair"></i>
+                                </div>
+                                <h3 class="font-display font-bold text-base text-ocean-950">Accesibilidad</h3>
+                            </div>
+                            <p class="text-sm text-ocean-900/80">
+                                Entrada accesible para personas en silla de ruedas.
+                            </p>
+                        </div>
+
+                        <!-- Espacio Inclusivo -->
+                        <div class="p-5 rounded-2xl bg-sand-50 border border-sand-200">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-9 h-9 rounded-xl bg-coral-500/15 text-coral-500 flex items-center justify-center">
+                                    <i class="fa-solid fa-rainbow"></i>
+                                </div>
+                                <h3 class="font-display font-bold text-base text-ocean-950">Público Usual</h3>
+                            </div>
+                            <ul class="text-sm text-ocean-900/80 space-y-1">
+                                <li>• Amigable con LGBTQ+</li>
+                                <li>• Espacio seguro para personas transgénero</li>
+                            </ul>
+                        </div>
+
+                        <!-- Métodos de Pago -->
+                        <div class="p-5 rounded-2xl bg-sand-50 border border-sand-200 sm:col-span-2">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-9 h-9 rounded-xl bg-sun-500/15 text-sun-500 flex items-center justify-center">
+                                    <i class="fa-solid fa-credit-card"></i>
+                                </div>
+                                <h3 class="font-display font-bold text-base text-ocean-950">Métodos de Pago Aceptados</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5">
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-sand-200 text-xs font-semibold text-ocean-950">
+                                    <i class="fa-solid fa-wifi text-ocean-500 rotate-90"></i>
+                                    Pagos móviles mediante NFC
+                                </span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-sand-200 text-xs font-semibold text-ocean-950">
+                                    <i class="fa-regular fa-credit-card text-ocean-500"></i>
+                                    Tarjetas de crédito
+                                </span>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-sand-200 text-xs font-semibold text-ocean-950">
+                                    <i class="fa-solid fa-money-check text-ocean-500"></i>
+                                    Tarjetas de débito
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Guía Útil de Compra y Tallas -->
+                <div id="guia-tallas" class="lg:col-span-5 bg-gradient-to-br from-ocean-900 to-ocean-950 text-white rounded-3xl p-8 shadow-xl border border-ocean-400/20">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sun-400/20 text-sun-400 text-xs font-bold uppercase tracking-wider mb-4">
+                        <i class="fa-solid fa-ruler-combined"></i>
+                        <span>Guía Útil de Compra</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">
+                        Recomendaciones para elegir tu talla ideal
+                    </h3>
+                    <p class="text-sm text-ocean-100/85 leading-relaxed mb-6">
+                        Para garantizar los más altos estándares de limpieza y cuidado para todos nuestros clientes, te compartimos estas recomendaciones antes de tu compra:
+                    </p>
+
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-ocean-400/20 text-ocean-400 flex items-center justify-center text-xs mt-0.5 shrink-0">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </span>
+                            <span class="text-ocean-100/90">
+                                <strong>Política de higiene:</strong> Por higiene en prendas íntimas y trajes de baño, es importante verificar tus medidas antes de finalizar tu compra, ya que aplican restricciones en cambios y pruebas.
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-ocean-400/20 text-ocean-400 flex items-center justify-center text-xs mt-0.5 shrink-0">
+                                <i class="fa-solid fa-tape"></i>
+                            </span>
+                            <span class="text-ocean-100/90">
+                                <strong>Hormas ajustadas:</strong> Algunos modelos deportivos e infantiles vienen reducidos; si dudas entre dos tallas, te sugerimos elegir una talla más grande o consultarnos tus medidas por WhatsApp.
+                            </span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-sun-400/20 text-sun-400 flex items-center justify-center text-xs mt-0.5 shrink-0">
+                                <i class="fa-solid fa-tags"></i>
+                            </span>
+                            <span class="text-ocean-100/90">
+                                <strong>Promociones de temporada:</strong> Pregunta en tienda o por mensaje por nuestras promociones vigentes en conjuntos y equipo de natación.
+                            </span>
+                        </li>
+                    </ul>
+
+                    <div class="mt-7 pt-6 border-t border-white/10">
+                        <button onclick="openModal('talla')" class="w-full py-3.5 px-5 rounded-2xl bg-ocean-400 hover:bg-ocean-300 text-ocean-950 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Pedir asesoría de tallas</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. RESEÑAS DESTACADAS DE CLIENTES -->
+    <section id="resenas" class="py-20 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-ocean-600 bg-ocean-100 px-3.5 py-1.5 rounded-full mb-3">
+                        Opiniones en Google Maps
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-ocean-950">
+                        Lo que dicen nuestros clientes
+                    </h2>
+                </div>
+
+                <!-- Tarjeta Resumen -->
+                <div class="bg-white px-6 py-4 rounded-2xl shadow-md border border-sand-200 flex items-center gap-5">
+                    <div class="text-center">
+                        <span class="font-display text-4xl font-extrabold text-ocean-950 block leading-none">4,1</span>
+                        <span class="text-[11px] text-ocean-900/60 font-medium">de 5 estrellas</span>
+                    </div>
+                    <div class="h-10 w-px bg-sand-200"></div>
+                    <div>
+                        <div class="flex text-sun-400 text-sm mb-1">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p class="text-xs font-bold text-ocean-950">Basado en 142 reseñas</p>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5">
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-ocean-50 text-ocean-800 font-medium">Buenos precios</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-ocean-50 text-ocean-800 font-medium">Gran surtido</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-ocean-50 text-ocean-800 font-medium">Buena calidad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de 5 Reseñas Reales Destacadas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Reseña 1: Fernanda Navarro -->
+                <div class="bg-white rounded-3xl p-7 shadow-lg shadow-ocean-950/5 border border-sand-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-ocean-500/15 text-ocean-700 font-display font-bold flex items-center justify-center">
+                                    F
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-ocean-950 text-sm">Fernanda Navarro</h3>
+                                    <span class="text-xs text-ocean-900/60 block">Local Guide · 33 reseñas</span>
+                                </div>
+                            </div>
+                            <i class="fa-brands fa-google text-ocean-900/30 text-lg"></i>
+                        </div>
+                        <div class="flex text-sun-400 text-xs mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-ocean-900/85 leading-relaxed italic">
+                            "Muy buena atención, buenos precios y mucho surtido de modelos y tallas."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-sand-100 text-xs text-ocean-900/50 flex justify-between">
+                        <span>Google Maps</span>
+                        <span class="text-ocean-600 font-semibold">5.0 ★</span>
+                    </div>
+                </div>
+
+                <!-- Reseña 2: Saira Johana Gutierrez -->
+                <div class="bg-white rounded-3xl p-7 shadow-lg shadow-ocean-950/5 border border-sand-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-coral-500/15 text-coral-600 font-display font-bold flex items-center justify-center">
+                                    S
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-ocean-950 text-sm">Saira Johana Gutierrez</h3>
+                                    <span class="text-xs text-ocean-900/60 block">Cliente verificada</span>
+                                </div>
+                            </div>
+                            <i class="fa-brands fa-google text-ocean-900/30 text-lg"></i>
+                        </div>
+                        <div class="flex text-sun-400 text-xs mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-ocean-900/85 leading-relaxed italic">
+                            "Excelente calidad y precio accesible."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-sand-100 text-xs text-ocean-900/50 flex justify-between">
+                        <span>Google Maps</span>
+                        <span class="text-ocean-600 font-semibold">5.0 ★</span>
+                    </div>
+                </div>
+
+                <!-- Reseña 3: Ana Avila Jimenez -->
+                <div class="bg-white rounded-3xl p-7 shadow-lg shadow-ocean-950/5 border border-sand-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-sun-500/20 text-sun-500 font-display font-bold flex items-center justify-center">
+                                    A
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-ocean-950 text-sm">Ana Avila Jimenez</h3>
+                                    <span class="text-xs text-ocean-900/60 block">Local Guide · 210 reseñas</span>
+                                </div>
+                            </div>
+                            <i class="fa-brands fa-google text-ocean-900/30 text-lg"></i>
+                        </div>
+                        <div class="flex text-sun-400 text-xs mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-ocean-900/85 leading-relaxed italic">
+                            "Buenos precios y excelente atención."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-sand-100 text-xs text-ocean-900/50 flex justify-between">
+                        <span>Google Maps</span>
+                        <span class="text-ocean-600 font-semibold">5.0 ★</span>
+                    </div>
+                </div>
+
+                <!-- Reseña 4: Norma Castañon -->
+                <div class="bg-white rounded-3xl p-7 shadow-lg shadow-ocean-950/5 border border-sand-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-ocean-950 text-ocean-400 font-display font-bold flex items-center justify-center">
+                                    N
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-ocean-950 text-sm">Norma Castañon</h3>
+                                    <span class="text-xs text-ocean-900/60 block">3 reseñas</span>
+                                </div>
+                            </div>
+                            <i class="fa-brands fa-google text-ocean-900/30 text-lg"></i>
+                        </div>
+                        <div class="flex text-sun-400 text-xs mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-ocean-900/85 leading-relaxed italic">
+                            "Yo compré trajes de baño y me salieron de muy buena calidad."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-sand-100 text-xs text-ocean-900/50 flex justify-between">
+                        <span>Google Maps</span>
+                        <span class="text-ocean-600 font-semibold">5.0 ★</span>
+                    </div>
+                </div>
+
+                <!-- Reseña 5: Josue Emmanuel Figueroa Lopez -->
+                <div class="bg-white rounded-3xl p-7 shadow-lg shadow-ocean-950/5 border border-sand-200 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-ocean-500/15 text-ocean-700 font-display font-bold flex items-center justify-center">
+                                    J
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-ocean-950 text-sm">Josue Emmanuel Figueroa Lopez</h3>
+                                    <span class="text-xs text-ocean-900/60 block">Local Guide · 18 reseñas</span>
+                                </div>
+                            </div>
+                            <i class="fa-brands fa-google text-ocean-900/30 text-lg"></i>
+                        </div>
+                        <div class="flex text-sun-400 text-xs mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-ocean-900/85 leading-relaxed italic">
+                            "Excelente lugar todo lo que uno busca para la playa, buena calidad en los trajes de baño, mucha variedad de estilos y diseños muy buenos precios."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-sand-100 text-xs text-ocean-900/50 flex justify-between">
+                        <span>Google Maps</span>
+                        <span class="text-ocean-600 font-semibold">5.0 ★</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. UBICACIÓN, HORARIOS Y CONTACTO -->
+    <section id="ubicacion" class="py-20 bg-white border-t border-sand-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-ocean-600 bg-ocean-100 px-3.5 py-1.5 rounded-full mb-3">
+                    Guadalajara, Jalisco
+                </span>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-ocean-950 mb-3">
+                    Ubicación y Horarios
+                </h2>
+                <p class="text-ocean-900/75 text-base">
+                    Te esperamos en Zona Medrano con todo lo necesario para tus próximas vacaciones o clases de natación.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Columna Horarios -->
+                <div class="lg:col-span-5 bg-sand-50 rounded-3xl p-8 border border-sand-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-11 h-11 rounded-2xl bg-ocean-500/15 text-ocean-600 flex items-center justify-center text-lg">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-ocean-950">Horario de Tienda</h3>
+                        </div>
+
+                        <!-- Indicador dinámico en tiempo real Guadalajara (UTC-6) -->
+                        <div class="p-4 rounded-2xl bg-white border border-sand-200 mb-6 flex items-center gap-3 shadow-sm">
+                            <span id="schedule-live-dot" class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
+                            <div>
+                                <p id="schedule-live-title" class="text-sm font-bold text-ocean-950">Consultando horario...</p>
+                                <p id="schedule-live-sub" class="text-xs text-ocean-900/70">Hora local de Guadalajara, Jal. (CST)</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm">
+                            <li data-days="1,2,3,4,5,6" class="schedule-row flex items-center justify-between p-4 rounded-xl bg-white border border-sand-200">
+                                <span class="font-bold text-ocean-950">Lunes a Sábado</span>
+                                <span class="font-semibold text-ocean-800">Abierto hasta las 7:00 p.m.</span>
+                            </li>
+                            <li data-days="0" class="schedule-row flex items-center justify-between p-4 rounded-xl bg-white border border-sand-200">
+                                <span class="font-bold text-ocean-950">Domingo</span>
+                                <span class="font-semibold text-coral-600">Cerrado</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-sand-200">
+                        <button onclick="openModal('consulta')" class="w-full py-3.5 rounded-2xl bg-ocean-950 hover:bg-ocean-900 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-ocean-400 text-lg"></i>
+                            <span>Escribir por WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Columna Dirección y Mapa -->
+                <div class="lg:col-span-7 bg-sand-50 rounded-3xl p-8 border border-sand-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-11 h-11 rounded-2xl bg-coral-500/15 text-coral-500 flex items-center justify-center text-lg shrink-0 mt-1">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-2xl font-bold text-ocean-950 mb-1">Dirección Oficial</h3>
+                                <p class="text-sm sm:text-base text-ocean-950 font-semibold">
+                                    C. Federico Medrano 1468, Hernández Romo, 44800 Guadalajara, Jal., México
+                                </p>
+                                <p class="text-xs text-ocean-900/65 mt-1">
+                                    Plus Code: <span class="font-mono font-bold text-ocean-900">MM6J+PQ Guadalajara, Jalisco, México</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                            <a href="https://maps.app.goo.gl/jub2tCTZPVa7zKh88" target="_blank" rel="noopener noreferrer" 
+                               class="py-3.5 px-4 rounded-2xl bg-ocean-500 hover:bg-ocean-600 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-md">
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span>Cómo llegar (Google Maps)</span>
+                            </a>
+                            <button onclick="copyAddress()" 
+                                    class="py-3.5 px-4 rounded-2xl bg-white hover:bg-sand-100 text-ocean-950 font-bold text-sm border border-sand-200 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copiar dirección</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                            <a href="https://wa.me/523318658291" target="_blank" rel="noopener noreferrer" 
+                               class="p-4 rounded-2xl bg-white hover:border-emerald-400 border border-sand-200 transition-all flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-lg">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-ocean-900/60 block">Teléfono / WhatsApp</span>
+                                    <span class="text-sm font-bold text-ocean-950">+52 33 1865 8291</span>
+                                </div>
+                            </a>
+
+                            <a href="https://beachstore.mx" target="_blank" rel="noopener noreferrer" 
+                               class="p-4 rounded-2xl bg-white hover:border-ocean-400 border border-sand-200 transition-all flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-ocean-500/15 text-ocean-600 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-globe"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-ocean-900/60 block">Sitio Web Oficial</span>
+                                    <span class="text-sm font-bold text-ocean-950">beachstore.mx</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Mapa Embed Interactivo de Guadalajara -->
+                    <div class="rounded-2xl overflow-hidden border border-sand-200 h-56 bg-sand-100">
+                        <iframe 
+                            title="Mapa de ubicación Beach Store en C. Federico Medrano 1468, Guadalajara, Jal."
+                            src="https://www.google.com/maps?q=C.+Federico+Medrano+1468,+Hern%C3%A1ndez+Romo,+44800+Guadalajara,+Jal.,+M%C3%A9xico&output=embed" 
+                            class="w-full h-full border-0" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-ocean-950 text-ocean-100/80 py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-white/10">
+                <div class="text-center md:text-left">
+                    <span class="font-display text-2xl font-extrabold text-white block">
+                        Beach <span class="text-ocean-400">Store</span>
+                    </span>
+                    <p class="text-xs text-ocean-100/70 mt-1">
+                        C. Federico Medrano 1468, Hernández Romo, 44800 Guadalajara, Jal., México · 4,1 ★ (142 reseñas)
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="https://wa.me/523318658291" target="_blank" rel="noopener noreferrer" 
+                       class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-emerald-600 text-white text-sm font-semibold transition-colors flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>+52 33 1865 8291</span>
+                    </a>
+                    <a href="https://beachstore.mx" target="_blank" rel="noopener noreferrer" 
+                       class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-ocean-500 text-white text-sm font-semibold transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>beachstore.mx</span>
+                    </a>
+                    <a href="https://maps.app.goo.gl/jub2tCTZPVa7zKh88" target="_blank" rel="noopener noreferrer" 
+                       class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-coral-500 text-white text-sm font-semibold transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-map-pin"></i>
+                        <span>Google Maps</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ocean-100/50">
+                <p>© <span id="current-year">2026</span> Beach Store Guadalajara. Todos los derechos reservados.</p>
+                <p>Compras en tienda · Retiro en tienda · Entrega a domicilio · Amigable con LGBTQ+</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <button onclick="openModal('consulta')" aria-label="Consultar por WhatsApp" 
+            class="fixed bottom-6 left-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-ocean-950 shadow-2xl shadow-emerald-950/40 flex items-center justify-center text-2xl hover:scale-110 transition-transform">
+        <i class="fa-brands fa-whatsapp"></i>
+    </button>
+
+    <!-- MODAL INTERACTIVO WHATSAPP -->
+    <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ocean-950/80 backdrop-blur-sm">
+        <div class="bg-sand-50 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-sand-200">
+            <div class="bg-ocean-950 text-white px-6 py-5 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-ocean-400 font-bold block">Atención Directa · Guadalajara</span>
+                    <h3 id="modal-title" class="font-display text-2xl font-bold">Consultar Disponibilidad</h3>
+                </div>
+                <button onclick="closeModal()" aria-label="Cerrar ventana" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="sendToWhatsApp(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-ocean-950 mb-1.5">Tu Nombre</label>
+                    <input type="text" id="client-name" required placeholder="Ej. Fernanda Navarro" 
+                           class="w-full px-4 py-3 rounded-xl bg-white border border-sand-200 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none text-sm">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="delivery-mode" class="block text-xs font-bold uppercase tracking-wider text-ocean-950 mb-1.5">Modalidad</label>
+                        <select id="delivery-mode" class="w-full px-4 py-3 rounded-xl bg-white border border-sand-200 focus:border-ocean-500 outline-none text-sm">
+                            <option value="Retiro en tienda (C. Federico Medrano 1468)">Retiro en tienda</option>
+                            <option value="Entrega a domicilio">Entrega a domicilio</option>
+                            <option value="Visita rápida en tienda">Visita en tienda</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="size-select" class="block text-xs font-bold uppercase tracking-wider text-ocean-950 mb-1.5">Talla aproximada</label>
+                        <select id="size-select" class="w-full px-4 py-3 rounded-xl bg-white border border-sand-200 focus:border-ocean-500 outline-none text-sm">
+                            <option value="Por definir / Asesoría">Por definir</option>
+                            <option value="Infantil / Juvenil">Infantil / Juvenil</option>
+                            <option value="CH (Chica)">CH (Chica)</option>
+                            <option value="M (Mediana)">M (Mediana)</option>
+                            <option value="G (Grande)">G (Grande)</option>
+                            <option value="XG / Plus">XG / Plus</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="client-notes" class="block text-xs font-bold uppercase tracking-wider text-ocean-950 mb-1.5">Artículo, modelo o consulta</label>
+                    <textarea id="client-notes" rows="3" required placeholder="Ej. Hola, busco un bikini en talla M o lentes de natación para adulto..." 
+                              class="w-full px-4 py-3 rounded-xl bg-white border border-sand-200 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 outline-none text-sm resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-ocean-950 font-extrabold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2.5">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Enviar consulta por WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript de Interactividad -->
+    <script>
+        const WHATSAPP_NUMBER = '523318658291';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            updateGuadalajaraStatus();
+            setupMobileMenu();
+        });
+
+        // Menú móvil
+        function setupMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const links = document.querySelectorAll('.mobile-link');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Indicador de horario en tiempo real para Guadalajara, Jalisco (America/Mexico_City)
+        // Lunes (1) a Sábado (6): Abierto hasta las 7:00 p.m. (19:00 -> 1140 min)
+        function updateGuadalajaraStatus() {
+            try {
+                const now = new Date();
+                const gdlTimeStr = now.toLocaleString("en-US", { timeZone: "America/Mexico_City" });
+                const gdlDate = new Date(gdlTimeStr);
+
+                const day = gdlDate.getDay(); // 0 = Domingo, 1..6 = Lunes a Sábado
+                const currentMinutes = gdlDate.getHours() * 60 + gdlDate.getMinutes();
+
+                let isOpen = false;
+                let statusTitle = '';
+                let statusSub = '';
+
+                if (day === 0) {
+                    isOpen = false;
+                    statusTitle = 'Cerrado hoy (Domingo)';
+                    statusSub = 'Abrimos mañana Lunes en C. Federico Medrano 1468';
+                } else if (day >= 1 && day <= 6) {
+                    // Horario comercial estándar de 9:30 a.m. (570 min) a 7:00 p.m. (1140 min)
+                    if (currentMinutes >= 570 && currentMinutes < 1140) {
+                        isOpen = true;
+                        statusTitle = 'Abierto ahora · Cierra a las 7:00 p.m.';
+                        statusSub = 'Horario Lunes a Sábado (hasta las 7:00 p.m.)';
+                    } else if (currentMinutes < 570) {
+                        isOpen = false;
+                        statusTitle = 'Abre hoy · Cierra a las 7:00 p.m.';
+                        statusSub = 'Horario Lunes a Sábado en Guadalajara, Jal.';
+                    } else {
+                        isOpen = false;
+                        statusTitle = 'Cerrado en este momento (Cerró 7:00 p.m.)';
+                        statusSub = day === 6 ? 'Volvemos el Lunes' : 'Abrimos mañana';
+                    }
+                }
+
+                // Actualizar Hero Badge
+                const heroBadge = document.getElementById('hero-status-badge');
+                const heroText = document.getElementById('hero-status-text');
+                heroText.textContent = statusTitle;
+
+                if (!isOpen) {
+                    heroBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-coral-500/20 border border-coral-400/40 backdrop-blur-md text-white text-xs font-medium';
+                    heroBadge.querySelector('span').className = 'w-2 h-2 rounded-full bg-coral-400';
+                }
+
+                // Actualizar tarjeta de horarios
+                const liveDot = document.getElementById('schedule-live-dot');
+                const liveTitle = document.getElementById('schedule-live-title');
+                const liveSub = document.getElementById('schedule-live-sub');
+
+                liveDot.className = isOpen ? 'w-3 h-3 rounded-full bg-emerald-500 animate-pulse shrink-0' : 'w-3 h-3 rounded-full bg-coral-500 shrink-0';
+                liveTitle.textContent = statusTitle;
+                liveSub.textContent = statusSub;
+
+                document.querySelectorAll('.schedule-row').forEach(row => {
+                    const days = row.getAttribute('data-days').split(',').map(Number);
+                    if (days.includes(day)) {
+                        row.classList.add('ring-2', 'ring-ocean-500', 'bg-ocean-50/50');
+                    }
+                });
+            } catch (e) {
+                console.error("Error al verificar horario:", e);
+            }
+        }
+
+        // Filtrado del Catálogo
+        function filterCatalog(category) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.cat-filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.className = 'cat-filter-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-ocean-950 text-white shadow-md';
+                } else {
+                    btn.className = 'cat-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-ocean-900 hover:bg-ocean-50 border border-sand-200';
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'todos' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Control del Modal
+        function openModal(mode = 'consulta') {
+            const modal = document.getElementById('action-modal');
+            const title = document.getElementById('modal-title');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (mode === 'talla') {
+                title.textContent = 'Asesoría de Tallas y Medidas';
+            } else {
+                title.textContent = 'Consultar Disponibilidad';
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('action-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('action-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'action-modal') {
+                closeModal();
+            }
+        });
+
+        // Consultar producto específico desde tarjeta
+        function consultProduct(productName) {
+            openModal('consulta');
+            const notes = document.getElementById('client-notes');
+            notes.value = `Hola Beach Store, me interesa consultar modelos y tallas disponibles de: ${productName}.`;
+        }
+
+        // Enviar consulta por WhatsApp
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const delivery = document.getElementById('delivery-mode').value;
+            const size = document.getElementById('size-select').value;
+            const notes = document.getElementById('client-notes').value.trim();
+
+            const message = `Hola *Beach Store Guadalajara*, me gustaría hacer una consulta:\n\n` +
+                            `• *Nombre:* ${name}\n` +
+                            `• *Modalidad:* ${delivery}\n` +
+                            `• *Talla estimada:* ${size}\n` +
+                            `• *Consulta:* ${notes}`;
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            closeModal();
+            showToast('Abriendo WhatsApp de Beach Store...');
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Copiar dirección al portapapeles
+        function copyAddress() {
+            const addressText = "Beach Store - C. Federico Medrano 1468, Hernández Romo, 44800 Guadalajara, Jal., México (Plus Code: MM6J+PQ)";
+            const tempInput = document.createElement('textarea');
+            tempInput.value = addressText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Dirección copiada al portapapeles');
+            } catch (err) {
+                showToast('C. Federico Medrano 1468, Guadalajara, Jal.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
